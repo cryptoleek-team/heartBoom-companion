@@ -1,0 +1,426 @@
+/* Fix dropdown flickering issues */
+
+/* Prevent all transitions on select elements to stop flickering */
+select {
+  transition: none !important;
+  animation: none !important;
+  transform: none !important;
+  position: relative !important;
+  z-index: 100 !important;
+}
+
+/* Ensure consistent dropdown styling */
+select option {
+  transition: none !important;
+  animation: none !important;
+}
+
+/* Force stable appearance for dropdowns */
+select:focus,
+select:hover,
+select:active {
+  transition: none !important;
+  animation: none !important;
+  outline: 2px solid rgba(59, 130, 246, 0.5) !important;
+  outline-offset: 0 !important;
+}
+
+/* Remove any inherited transitions that might cause flickering */
+select * {
+  transition: none !important;
+  animation: none !important;
+}
+
+/* Ensure dropdown options have stable backgrounds and proper layering */
+select option {
+  z-index: 1000 !important;
+  position: relative !important;
+}
+
+select option:hover,
+select option:focus,
+select option:selected {
+  background: #f3f4f6 !important;
+  color: #1f2937 !important;
+  transition: none !important;
+  z-index: 1001 !important;
+}
+
+/* Fix for webkit browsers */
+select::-webkit-scrollbar {
+  width: 8px;
+}
+
+select::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+select::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+/* Ensure consistent sizing to prevent layout shifts */
+select {
+  height: auto !important;
+  min-height: 2.5rem !important;
+}
+
+/* Disable hardware acceleration that might cause flickering */
+select {
+  -webkit-transform: translateZ(0);
+  -webkit-backface-visibility: hidden;
+  -webkit-perspective: 1000;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* AutoInitAvatar transparent background styling */
+.auto-init-avatar {
+  background: transparent !important;
+  backdrop-filter: none !important;
+}
+
+.auto-init-avatar .avatar-container {
+  background: transparent !important;
+  backdrop-filter: none !important;
+}
+
+.auto-init-avatar .chat-history {
+  background: rgba(255, 255, 255, 0.1) !important;
+  backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+.auto-init-avatar .mic-button {
+  background: transparent !important;
+  backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  z-index: 60 !important;
+  position: relative !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  text-align: center !important;
+}
+
+/* Make the mic button icon and background transparent */
+.auto-init-avatar .mic-button * {
+  background: transparent !important;
+}
+
+.auto-init-avatar .mic-button button {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Ensure mic button is always visible above chat history */
+.auto-init-avatar .mic-button {
+  z-index: 60 !important;
+}
+
+/* Chat history should be below mic button */
+.auto-init-avatar .chat-history {
+  z-index: 50 !important;
+}
+
+/* Responsive positioning for different screen sizes */
+@media (max-width: 1024px) {
+  .auto-init-avatar .chat-history {
+    width: 320px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .auto-init-avatar .chat-history {
+    width: 280px !important;
+    right: 1rem !important;
+  }
+  
+  .auto-init-avatar .chat-history.speaking-mode {
+    width: 280px !important;
+    height: 56 !important;
+    bottom: 16 !important;
+    right: 1rem !important;
+  }
+}
+
+.auto-init-avatar .connection-status {
+  background: rgba(0, 0, 0, 0.7) !important;
+  backdrop-filter: blur(10px) !important;
+  color: white !important;
+  border-radius: 8px !important;
+  padding: 1rem !important;
+}
+
+/* Ensure avatar video has transparent background */
+.auto-init-avatar video {
+  background: transparent !important;
+  background-color: transparent !important;
+  -webkit-background-clip: content-box !important;
+  background-clip: content-box !important;
+}
+
+.auto-init-avatar canvas {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* Ensure video container is transparent */
+.auto-init-avatar .avatar-video {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+.auto-init-avatar .talking-avatar-container {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* Ensure the avatar video blends seamlessly with desktop */
+.auto-init-avatar video[autoplay] {
+  background: transparent !important;
+  background-color: transparent !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Force video background to be transparent */
+.auto-init-avatar video {
+  background: transparent !important;
+  background-color: transparent !important;
+  -webkit-background-clip: content-box !important;
+  background-clip: content-box !important;
+  object-fit: contain !important;
+}
+
+/* Remove any default video backgrounds */
+.auto-init-avatar video::-webkit-media-controls {
+  background: transparent !important;
+}
+
+.auto-init-avatar video::-webkit-media-controls-panel {
+  background: transparent !important;
+}
+
+/* Make sure the entire avatar area is transparent */
+.auto-init-avatar .avatar-area {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* Ensure no background colors from other components leak through */
+.auto-init-avatar .peer-connection-container {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* Desktop blending enhancements */
+.auto-init-avatar {
+  mix-blend-mode: normal !important;
+  isolation: isolate !important;
+}
+
+/* Ensure the avatar video has a subtle border for visibility on any desktop */
+.auto-init-avatar video {
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Make sure chat history has subtle transparency */
+.auto-init-avatar .chat-history {
+  background: rgba(255, 255, 255, 0.15) !important;
+  backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15) !important;
+  z-index: 50 !important;
+  max-height: 128px !important;
+  overflow-y: auto !important;
+  padding: 0.75rem !important;
+  pointer-events: auto !important;
+  position: absolute !important;
+}
+
+/* Ensure avatar container is not affected by chat history */
+.auto-init-avatar .avatar-container {
+  position: relative !important;
+  z-index: 10 !important;
+}
+
+/* Ensure avatar video is not pushed down */
+.auto-init-avatar .avatar-container video,
+.auto-init-avatar .avatar-container canvas {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  z-index: 5 !important;
+}
+
+/* Chat history should float above everything without affecting layout */
+.auto-init-avatar .chat-history {
+  z-index: 100 !important;
+  position: absolute !important;
+}
+
+/* Ensure mic button stays above chat history */
+.auto-init-avatar .mic-button {
+  z-index: 110 !important;
+  position: absolute !important;
+  display: block !important;
+  visibility: visible !important;
+}
+
+/* Ensure text is more visible */
+.auto-init-avatar .chat-history * {
+  color: rgba(0, 0, 0, 0.9) !important;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8) !important;
+}
+
+.auto-init-avatar .chat-history p,
+.auto-init-avatar .chat-history div,
+.auto-init-avatar .chat-history span {
+  font-weight: 500 !important;
+  line-height: 1.4 !important;
+}
+
+/* Chat history positioning states */
+.auto-init-avatar .chat-history.speaking-mode {
+  background: rgba(255, 255, 255, 0.12) !important;
+  backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Ensure smooth transitions */
+.auto-init-avatar .chat-history {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* Make sure the main container is truly transparent */
+.auto-init-avatar {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-background-clip: content-box !important;
+  background-clip: content-box !important;
+}
+
+/* Ensure no background colors leak through */
+.auto-init-avatar * {
+  background-color: transparent !important;
+}
+
+.auto-init-avatar *:not(.chat-history):not(.connection-status):not(.mic-button) {
+  background: transparent !important;
+}
+
+/* Fix custom dropdown flickering */
+.custom-dropdown {
+  transition: none !important;
+  animation: none !important;
+  transform: none !important;
+  position: relative !important;
+  z-index: 100 !important;
+  will-change: auto !important;
+  margin-bottom: 1rem !important;
+}
+
+/* Ensure proper spacing between form sections */
+.custom-dropdown + div {
+  margin-top: 1rem !important;
+}
+
+/* Ensure form sections have proper positioning */
+.speech-config-section {
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+.speech-config-section > div {
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+/* TTS Voice section specific styling */
+.tts-voice-section {
+  position: relative !important;
+  z-index: 1 !important;
+  margin-top: 1rem !important;
+}
+
+.custom-dropdown * {
+  transition: none !important;
+  animation: none !important;
+  transform: none !important;
+}
+
+.custom-dropdown button {
+  transition: none !important;
+  animation: none !important;
+  transform: none !important;
+}
+
+.custom-dropdown .dropdown-menu {
+  transition: none !important;
+  animation: none !important;
+  transform: none !important;
+  position: absolute !important;
+  z-index: 9999 !important;
+  background: white !important;
+  border: 1px solid #d1d5db !important;
+  border-radius: 0.375rem !important;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1) !important;
+  max-height: 200px !important;
+  overflow-y: auto !important;
+  top: 100% !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+}
+
+.custom-dropdown .dropdown-item {
+  transition: none !important;
+  animation: none !important;
+  transform: none !important;
+}
+
+.custom-dropdown .dropdown-item:hover {
+  background-color: #f3f4f6 !important;
+  transition: none !important;
+}
+
+/* Prevent checkbox flickering */
+.custom-dropdown input[type="checkbox"] {
+  transition: none !important;
+  animation: none !important;
+  transform: none !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  width: 16px !important;
+  height: 16px !important;
+  border: 2px solid #d1d5db !important;
+  border-radius: 3px !important;
+  background: white !important;
+  position: relative !important;
+  cursor: pointer !important;
+}
+
+.custom-dropdown input[type="checkbox"]:checked {
+  background: #3b82f6 !important;
+  border-color: #3b82f6 !important;
+}
+
+.custom-dropdown input[type="checkbox"]:checked::after {
+  content: '✓' !important;
+  position: absolute !important;
+  top: -2px !important;
+  left: 1px !important;
+  color: white !important;
+  font-size: 12px !important;
+  font-weight: bold !important;
+}

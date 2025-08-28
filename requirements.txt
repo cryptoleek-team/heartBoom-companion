@@ -1,0 +1,9 @@
+flask
+flask-cors
+watchdog
+azure-cognitiveservices-speech
+azure-identity
+python-dotenv
+pytz
+requests
+regex

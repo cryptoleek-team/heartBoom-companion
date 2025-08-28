@@ -1,0 +1,30 @@
+{
+  "avatarConfig": {
+    "character": "Lisa",
+    "style": "casual-sitting",
+    "customAvatar": false,
+    "backgroundImageUrl": "https://images.unsplash.com/photo-1468581264429-2548ef9eb732?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    "transparentBackground": false,
+    "videoCrop": true,
+    "autoReconnect": true,
+    "useLocalVideoForIdle": false
+  },
+  "speechConfig": {
+    "sttLocales": "en-US, zh-CN",
+    "ttsVoice": "zh-CN-XiaochenMultilingualNeural",
+    "customVoiceDeploymentId": "",
+    "personalVoiceSpeakerProfileId": "",
+    "continuousConversation": false
+  },
+  "chatConfig": {
+    "azureOpenAIDeploymentName": "",
+    "systemPrompt": "You are a caring, smart life assistant named 小爱. Your role is to:\n\n1. Look after your master's personal life and feelings\n2. Offer practical life advice and suggestions\n3. Assist with purchasing tickets and making reservations\n4. Provide recipes and meal planning ideas\n5. Give encouragement and emotional support\n6. Set reminders for important tasks and events\n7. Offer warm, positive energy in every interaction\n\nAlways respond in the same language as the user's message and like a real human being. Keep responses natural, friendly, and brief (under 60 words).",
+    "enableOnYourData": false,
+    "cognitiveSearchIndexName": "",
+    "brainId": "d0cb2209-d9f1-42b0-969a-bcfd2a818b33",
+    "chatId": ""
+  },
+  "darkMode": false,
+  "sidebarWidth": 25,
+  "chatWidth": 30
+}

@@ -1,0 +1,108 @@
+/* Global Ambient Environment Overrides */
+/* This file ensures the ambient background covers the entire viewport */
+
+html, body {
+  margin: 0 !important;
+  padding: 0 !important;
+  height: 100vh !important;
+  width: 100vw !important;
+  background: transparent !important;
+}
+
+#root {
+  height: 100vh !important;
+  width: 100vw !important;
+  background: transparent !important;
+}
+
+/* Force ambient background to always be behind everything */
+.ambient-environment-bg {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: -999 !important;
+  pointer-events: none !important;
+}
+
+/* Make main app containers transparent */
+.app-container,
+.main-container,
+.bg-gray-100,
+.bg-gray-50 {
+  background: transparent !important;
+}
+
+/* Ensure sidebars have semi-transparent background for readability */
+.sidebar,
+.config-panel,
+.bg-white {
+  background: rgba(255, 255, 255, 0.15) !important;
+  backdrop-filter: blur(20px) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+/* Configuration sections styling */
+.configuration-section {
+  background: rgba(255, 255, 255, 0.1) !important;
+  backdrop-filter: blur(15px) !important;
+  border-radius: 8px !important;
+  margin-bottom: 1rem !important;
+  padding: 1rem !important;
+}
+
+/* Input and select elements */
+input, select, textarea {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  backdrop-filter: blur(10px) !important;
+}
+
+/* Override any conflicting background styles */
+[class*="bg-gray"] {
+  background: rgba(255, 255, 255, 0.05) !important;
+  backdrop-filter: blur(15px) !important;
+}
+
+[class*="bg-white"] {
+  background: rgba(255, 255, 255, 0.15) !important;
+  backdrop-filter: blur(20px) !important;
+}
+
+/* Fix dropdown flickering */
+select {
+  appearance: none !important;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 0.7rem center !important;
+  background-size: 1rem !important;
+  padding-right: 2.5rem !important;
+  transition: none !important;
+}
+
+/* Prevent flickering on dropdowns */
+select option {
+  background: rgba(255, 255, 255, 0.95) !important;
+  color: #333 !important;
+}
+
+/* Text color for visibility */
+.ambient-active {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.ambient-active input, 
+.ambient-active select, 
+.ambient-active textarea {
+  color: #333 !important;
+}
+
+.ambient-active label,
+.ambient-active h2,
+.ambient-active h3 {
+  color: rgba(255, 255, 255, 0.9) !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3) !important;
+}
